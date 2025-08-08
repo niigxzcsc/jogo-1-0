@@ -1,0 +1,99 @@
+* { box-sizing: border-box; }
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg, #f7f9fc 0%, #e9f0f7 100%);
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  margin: 10px 0 8px;
+  color: #233042;
+}
+
+.controls {
+  display:flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+#restartBtn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background-color: #4caf50;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#restartBtn:hover { opacity: 0.95; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 110px);
+  gap: 12px;
+  justify-content: center;
+}
+
+.card {
+  width: 110px;
+  height: 110px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+  cursor: pointer;
+  perspective: 800px;
+  border-radius: 10px;
+}
+
+.card.flip {
+  transform: rotateY(180deg);
+  cursor: default;
+}
+
+.card .side {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.card .back {
+  background: linear-gradient(180deg,#2e3d49,#26313a);
+  color: white;
+  font-size: 1.6rem;
+  user-select: none;
+}
+
+.card .front {
+  transform: rotateY(180deg);
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.card .front img {
+  max-width: 90%;
+  max-height: 90%;
+  display: block;
+  pointer-events: none;
+}
+
+/* visual quando par encontrado */
+.card.matched {
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+  opacity: 0.85;
+  pointer-events: none;
+}
